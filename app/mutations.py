@@ -15,6 +15,9 @@ def operate(db, actor, command, payload, expected):
         raise BusinessError("Unknown business operation")
     if command not in getattr(contracts, "VIEWER_COMMANDS", ()):
         actor.require("edit")
+    if command == "record-clearance" and command not in getattr(contracts, "VIEWER_COMMANDS", ()):
+        # Unsealing field status needs the same authority as sealing it.
+        actor.require("publish")
     if any(piece in command for piece in ("publish", "activate", "kill", "rollback", "embargo",
                                           "blackout", "access", "permission", "retire", "revoke", "close",
                                           "halt", "release")) and command not in getattr(contracts, "VIEWER_COMMANDS", ()):

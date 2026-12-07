@@ -16,7 +16,7 @@
 | POST | /v1/stage | policy 对象 |
 | POST | /v1/publish | revision、expected_generation、可选校验字段 |
 | POST | /v1/rollback | expected_generation、target_generation |
-| POST | /v1/operate | command、payload、expected_generation |
+| POST | /v1/operate | command、payload、expected_generation（含 close-route、record-clearance、verify-arrival） |
 | GET | /v1/audit | after |
 | GET | /v1/measurements | generation |
 

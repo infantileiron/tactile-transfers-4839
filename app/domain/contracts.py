@@ -23,4 +23,5 @@ DEMOS = [
     ({"from": "河门", "to": "展厅", "required": ["tactile"], "minute": 700}, "TG-RIVER"),
     ({"from": "河门", "to": "展厅", "required": ["audio"], "minute": 495}, None),
 ]
-COMMANDS = {"verify-arrival": "归档一条路线实测回执", "close-route": "现场封闭指定导引段"}
+COMMANDS = {"verify-arrival": "归档一条路线实测回执", "close-route": "现场封闭指定导引段",
+            "record-clearance": "现场放行指定导引段"}

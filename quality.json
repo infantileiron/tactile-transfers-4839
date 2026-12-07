@@ -104,6 +104,7 @@
         "app/domain/calibration.py",
         "app/domain/contracts.py",
         "app/domain/engine.py",
+        "app/domain/status.py",
         "app/domain/workflow.py"
       ],
       "tests": [
@@ -113,11 +114,35 @@
         "tests/test_domain.py::GuideTests.test_future_receipt_does_not_count",
         "tests/test_domain.py::GuideTests.test_damaged_route_degrades",
         "tests/test_domain.py::GuideTests.test_duplicate_receipt_is_not_a_second_vote",
-        "tests/test_domain.py::GuideTests.test_closure_overrides_positive_calibration"
+        "tests/test_domain.py::GuideTests.test_closure_overrides_positive_calibration",
+        "tests/test_status.py::FieldTimeStatusTests.test_clearance_dated_after_closure_reopens",
+        "tests/test_status.py::FieldTimeStatusTests.test_late_arriving_old_clearance_does_not_unseal",
+        "tests/test_status.py::FieldTimeStatusTests.test_closed_before_known_clearance_is_pending",
+        "tests/test_status.py::FieldTimeStatusTests.test_query_before_closure_keeps_route_open",
+        "tests/test_status.py::FieldTimeStatusTests.test_closure_before_any_event_marks_open_route_pending",
+        "tests/test_status.py::FieldTimeStatusTests.test_close_and_clear_at_same_minute_stays_closed",
+        "tests/test_status.py::FieldTimeStatusTests.test_return_direction_is_unaffected",
+        "tests/test_status.py::LedgerStatusTests.test_late_old_clearance_in_draft_does_not_reopen_after_publish"
       ]
     }
   ],
   "pitfalls": [
+    {
+      "risk": "晚同步的旧放行记录按到达顺序把已封路段重新解封",
+      "test": "tests/test_status.py::FieldTimeStatusTests.test_late_arriving_old_clearance_does_not_unseal"
+    },
+    {
+      "risk": "封路与放行落在同一现场分钟时仍按放行解封",
+      "test": "tests/test_status.py::FieldTimeStatusTests.test_close_and_clear_at_same_minute_stays_closed"
+    },
+    {
+      "risk": "去程封路连回程分段一起屏蔽",
+      "test": "tests/test_status.py::FieldTimeStatusTests.test_return_direction_is_unaffected"
+    },
+    {
+      "risk": "草稿里的旧放行记录被发布后意外解封",
+      "test": "tests/test_status.py::LedgerStatusTests.test_late_old_clearance_in_draft_does_not_reopen_after_publish"
+    },
     {
       "risk": "相同序号描述不同内容会导致部分批次提交",
       "test": "tests/test_ingest.py::IngestTests.test_conflicting_same_sequence_rolls_entire_batch_back"
